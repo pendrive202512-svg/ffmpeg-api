@@ -1,23 +1,21 @@
-# Use official Node.js LTS image
+# Use Node 22 LTS
 FROM node:22-bullseye
 
-# Create app directory
+# Set working directory
 WORKDIR /usr/src/app
 
-# Copy package.json and package-lock.json
+# Copy package.json and install Node deps
 COPY package*.json ./
-
-# Install Node dependencies
 RUN npm install
 
 # Install FFmpeg
 RUN apt-get update && apt-get install -y ffmpeg
 
-# Copy app source code
+# Copy source code
 COPY . .
 
-# Expose port
+# Expose port (Render uses PORT env)
 EXPOSE 3000
 
-# Start the server
+# Start server
 CMD ["node", "server.js"]
